@@ -1,0 +1,55 @@
+{
+  "compilerOptions": {
+    /* ────────────────────────────────────────────────────────────
+     * 编译目标与模块系统
+     * - target: ES6 兼容快应用运行时
+     * - module: ESNext 让 Rollup 做 Tree-shaking
+     * - moduleResolution: Node 解析策略
+     * ──────────────────────────────────────────────────────────── */
+    "target": "ES6",
+    "lib": ["ES2020", "DOM"],
+    "module": "ESNext",
+    "moduleResolution": "Node",
+
+    /* ────────────────────────────────────────────────────────────
+     * 严格模式：在编译期捕获潜在错误
+     * - 广告配置字段多且复杂，严格类型检查能在编译期拦截配置错误
+     * ──────────────────────────────────────────────────────────── */
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+
+    /* ────────────────────────────────────────────────────────────
+     * 装饰器支持
+     * - 用于 LifecycleDecorator 的方法级自动埋点（@trackLifecycle）
+     * - experimentalDecorators + emitDecoratorMetadata 是 TS 装饰器必需配置
+     * ──────────────────────────────────────────────────────────── */
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+
+    /* ────────────────────────────────────────────────────────────
+     * 输出与路径配置
+     * ──────────────────────────────────────────────────────────── */
+    "outDir": "./dist",
+    "rootDir": ".",
+    "declaration": true,
+    "declarationDir": "./dist",
+    "sourceMap": true,
+
+    /* ────────────────────────────────────────────────────────────
+     * 互操作与辅助配置
+     * ──────────────────────────────────────────────────────────── */
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"]
+    }
+  },
+  "include": ["src/**/*.ts", "mock/**/*.ts"],
+  "exclude": ["node_modules", "dist", "test"]
+}

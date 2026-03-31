@@ -1,0 +1,30 @@
+{
+  "name": "quick-ad-sdk",
+  "version": "2.0.0",
+  "description": "快应用广告核心 SDK —— Header Bidding + 瀑布流混合竞价策略",
+  "main": "dist/ad-sdk.js",
+  "module": "dist/ad-sdk.js",
+  "types": "dist/src/index.d.ts",
+  "scripts": {
+    "build": "npm run clean && npm run build:js && npm run build:types",
+    "build:js": "rollup -c rollup.config.ts --configPlugin esbuild",
+    "build:types": "tsc --emitDeclarationOnly",
+    "type-check": "tsc --noEmit",
+    "clean": "rm -rf dist",
+    "test": "npm run build && node --experimental-default-type=module --test --test-concurrency=1 tests/sdk-regression.test.mjs"
+  },
+  "keywords": [
+    "ad-sdk",
+    "quick-app",
+    "header-bidding",
+    "waterfall"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^25.4.0",
+    "esbuild": "^0.24.0",
+    "rollup": "^4.28.0",
+    "rollup-plugin-esbuild": "^6.1.0",
+    "typescript": "^5.7.0"
+  }
+}
